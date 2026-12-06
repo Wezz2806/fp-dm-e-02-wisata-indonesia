@@ -72,110 +72,149 @@ st.markdown(
     """
     <style>
         .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-            background-color: #FFFFFF;
-            color: #1E293B;
+            background-color: #F4F7FA;
+            color: #0F172A;
         }
         .block-container {
-            padding-top: 2rem;
+            padding-top: 1.8rem;
             padding-bottom: 2.5rem;
             max-width: 1220px;
         }
         .app-header {
-            background-color: #FFFFFF;
-            padding: 0 0 1.15rem 0;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid #E2E8F0;
+            background-color: #EAF3F1;
+            border: 1px solid #B8D4D0;
+            border-left: 5px solid #0F766E;
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
         .app-meta {
             font-size: 0.78rem;
-            font-weight: 500;
-            color: #64748B;
+            font-weight: 600;
+            color: #0F766E;
             letter-spacing: 0.02em;
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.25rem;
         }
         .app-header h1 {
             margin: 0;
-            font-size: 1.75rem;
+            font-size: 1.68rem;
             font-weight: 700;
             color: #0F172A;
             letter-spacing: -0.02em;
         }
         .app-subtitle {
             margin: 0.35rem 0 0 0;
-            font-size: 0.94rem;
-            color: #475569;
+            font-size: 0.93rem;
+            color: #334155;
             line-height: 1.5;
         }
-        .kpi-card {
+        [data-baseweb="tab-list"] {
+            background-color: #E2E8F0;
+            border: 1px solid #CBD5E1;
+            border-radius: 9px;
+            padding: 4px;
+            gap: 4px;
+        }
+        [data-baseweb="tab"] {
+            border-radius: 6px;
+            padding: 0.45rem 0.95rem;
+            color: #334155;
+            font-weight: 500;
+        }
+        [data-baseweb="tab"][aria-selected="true"] {
             background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
+            color: #0F766E;
+            font-weight: 700;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
+        .kpi-card {
+            background-color: #EBF2F7;
+            border: 1px solid #BCCCE0;
+            border-top: 3px solid #0F766E;
+            border-radius: 9px;
             padding: 0.85rem 1rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .kpi-label {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #64748B;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #334155;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
         .kpi-value {
-            font-size: 1.4rem;
+            font-size: 1.42rem;
             font-weight: 700;
             color: #0F172A;
-            margin-top: 0.2rem;
+            margin-top: 0.22rem;
         }
         .kpi-sub {
             font-size: 0.76rem;
-            color: #64748B;
+            color: #475569;
             margin-top: 0.15rem;
         }
         .step-card {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            padding: 0.85rem 0.9rem;
-            min-height: 126px;
+            background-color: #E9EFF6;
+            border: 1px solid #BFCDE0;
+            border-top: 3px solid #2563EB;
+            border-radius: 9px;
+            padding: 0.85rem 0.95rem;
+            min-height: 132px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .step-badge {
             font-size: 0.72rem;
-            font-weight: 600;
-            color: #0F766E;
+            font-weight: 700;
+            color: #1D4ED8;
             margin-bottom: 0.25rem;
         }
         .step-title {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 700;
             color: #0F172A;
             margin-bottom: 0.3rem;
         }
         .step-desc {
             font-size: 0.8rem;
-            color: #475569;
+            color: #334155;
             line-height: 1.45;
         }
-        .pred-box-unggulan {
-            background-color: #F0FDF4;
-            border: 1px solid #86EFAC;
+        [data-testid="stPlotlyChart"], [data-testid="stForm"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 0.55rem 0.75rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        [data-testid="stDataFrame"] {
+            border: 1px solid #CBD5E1;
             border-radius: 8px;
+        }
+        .pred-box-unggulan {
+            background-color: #DCFCE7;
+            border: 1.5px solid #22C55E;
+            border-radius: 9px;
             padding: 1.1rem 1.2rem;
             color: #14532D;
         }
         .pred-box-reguler {
-            background-color: #F8FAFC;
-            border: 1px solid #CBD5E1;
-            border-radius: 8px;
+            background-color: #E2E8F0;
+            border: 1.5px solid #64748B;
+            border-radius: 9px;
             padding: 1.1rem 1.2rem;
-            color: #1E293B;
+            color: #0F172A;
         }
         .rule-step {
-            background-color: #F8FAFC;
-            border-left: 3px solid #0F766E;
-            padding: 0.5rem 0.8rem;
-            border-radius: 0 6px 6px 0;
-            margin-bottom: 0.4rem;
+            background-color: #EAF2F6;
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid #0F766E;
+            padding: 0.52rem 0.82rem;
+            border-radius: 6px;
+            margin-bottom: 0.42rem;
             font-size: 0.88rem;
-            color: #334155;
+            color: #1E293B;
         }
     </style>
     """,
@@ -604,19 +643,19 @@ def render_step_card(step_num: str, title: str, desc: str) -> None:
 
 
 def style_fig(fig: go.Figure, height: int = 360, **kwargs: Any) -> go.Figure:
-    """Menyeragamkan seluruh grafik Plotly ke latar putih bersih dan tipografi gelap."""
+    """Menyeragamkan seluruh grafik Plotly ke tema terang dengan kontras garis bantu yang jelas."""
     fig.update_layout(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(color="#1E293B", size=12),
+        plot_bgcolor="#F8FAFC",
+        font=dict(color="#0F172A", size=12),
         title_font=dict(color="#0F172A", size=14),
         height=height,
         margin=dict(t=46, b=24, l=18, r=18),
         **kwargs,
     )
-    fig.update_xaxes(gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", linecolor="#CBD5E1")
-    fig.update_yaxes(gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", linecolor="#CBD5E1")
+    fig.update_xaxes(gridcolor="#E2E8F0", zerolinecolor="#94A3B8", linecolor="#94A3B8")
+    fig.update_yaxes(gridcolor="#E2E8F0", zerolinecolor="#94A3B8", linecolor="#94A3B8")
     return fig
 
 
