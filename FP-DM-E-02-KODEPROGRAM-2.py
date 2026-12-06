@@ -41,8 +41,7 @@ from sklearn.tree import DecisionTreeClassifier
 # KONFIGURASI HALAMAN & KONSTANTA PROYEK (IDENTIK DENGAN NOTEBOOK)
 # =============================================================================
 st.set_page_config(
-    page_title="Klasifikasi Destinasi Wisata Indonesia | CRISP-DM Dashboard",
-    page_icon="🗺️",
+    page_title="Klasifikasi Destinasi Wisata Indonesia | CRISP-DM",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -63,82 +62,120 @@ NUM_FEATURES = [
 CAT_FEATURES = ["Category", "City"]
 FINAL_FEATURES = NUM_FEATURES + CAT_FEATURES
 
-COLOR_PRIMARY = "#0E5A3E"   # Deep Emerald Green
-COLOR_ACCENT = "#D97706"    # Warm Gold
-COLOR_NEUTRAL = "#64748B"   # Slate Gray
+COLOR_PRIMARY = "#0F766E"   # Muted Deep Teal
+COLOR_ACCENT = "#D97706"    # Soft Amber
+COLOR_NEUTRAL = "#94A3B8"   # Cool Slate
 COLOR_SUCCESS = "#15803D"
-COLOR_INFO = "#0284C7"
+COLOR_INFO = "#2563EB"
 
 st.markdown(
     """
     <style>
-        .main-header {
-            background: linear-gradient(120deg, #0E5A3E 0%, #14532D 65%, #1E6B4B 100%);
-            padding: 1.4rem 1.8rem;
-            border-radius: 14px;
-            color: #FFFFFF;
-            margin-bottom: 1.1rem;
-            border-bottom: 4px solid #D97706;
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+            background-color: #FFFFFF;
+            color: #1E293B;
         }
-        .main-header h1 {
+        .block-container {
+            padding-top: 2rem;
+            padding-bottom: 2.5rem;
+            max-width: 1220px;
+        }
+        .app-header {
+            background-color: #FFFFFF;
+            padding: 0 0 1.15rem 0;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .app-meta {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #64748B;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.3rem;
+        }
+        .app-header h1 {
             margin: 0;
             font-size: 1.75rem;
             font-weight: 700;
-            color: #FFFFFF;
+            color: #0F172A;
+            letter-spacing: -0.02em;
         }
-        .main-header p {
+        .app-subtitle {
             margin: 0.35rem 0 0 0;
-            font-size: 0.96rem;
-            color: #E2F4EC;
+            font-size: 0.94rem;
+            color: #475569;
+            line-height: 1.5;
         }
         .kpi-card {
             background-color: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-left: 4px solid #0E5A3E;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 0.85rem 1rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }
         .kpi-label {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 600;
-            color: #475569;
+            color: #64748B;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
         .kpi-value {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: #0F172A;
-            margin-top: 0.15rem;
+            margin-top: 0.2rem;
         }
         .kpi-sub {
             font-size: 0.76rem;
             color: #64748B;
-            margin-top: 0.1rem;
+            margin-top: 0.15rem;
+        }
+        .step-card {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0.85rem 0.9rem;
+            min-height: 126px;
+        }
+        .step-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #0F766E;
+            margin-bottom: 0.25rem;
+        }
+        .step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 0.3rem;
+        }
+        .step-desc {
+            font-size: 0.8rem;
+            color: #475569;
+            line-height: 1.45;
         }
         .pred-box-unggulan {
-            background: #ECFDF5;
-            border: 2px solid #0E5A3E;
-            border-radius: 12px;
-            padding: 1.2rem;
-            color: #064E3B;
+            background-color: #F0FDF4;
+            border: 1px solid #86EFAC;
+            border-radius: 8px;
+            padding: 1.1rem 1.2rem;
+            color: #14532D;
         }
         .pred-box-reguler {
-            background: #F8FAFC;
-            border: 2px solid #64748B;
-            border-radius: 12px;
-            padding: 1.2rem;
+            background-color: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 1.1rem 1.2rem;
             color: #1E293B;
         }
         .rule-step {
-            background: #FFFBEB;
-            border-left: 4px solid #D97706;
-            padding: 0.55rem 0.85rem;
-            border-radius: 6px;
-            margin-bottom: 0.45rem;
-            font-size: 0.9rem;
-            color: #1E293B;
+            background-color: #F8FAFC;
+            border-left: 3px solid #0F766E;
+            padding: 0.5rem 0.8rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.4rem;
+            font-size: 0.88rem;
+            color: #334155;
         }
     </style>
     """,
@@ -553,6 +590,36 @@ def render_kpi_card(label: str, value: str, sub: str = "") -> None:
     )
 
 
+def render_step_card(step_num: str, title: str, desc: str) -> None:
+    st.markdown(
+        f"""
+        <div class="step-card">
+            <div class="step-badge">Tahap {step_num}</div>
+            <div class="step-title">{title}</div>
+            <div class="step-desc">{desc}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def style_fig(fig: go.Figure, height: int = 360, **kwargs: Any) -> go.Figure:
+    """Menyeragamkan seluruh grafik Plotly ke latar putih bersih dan tipografi gelap."""
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(color="#1E293B", size=12),
+        title_font=dict(color="#0F172A", size=14),
+        height=height,
+        margin=dict(t=46, b=24, l=18, r=18),
+        **kwargs,
+    )
+    fig.update_xaxes(gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", linecolor="#CBD5E1")
+    fig.update_yaxes(gridcolor="#F1F5F9", zerolinecolor="#CBD5E1", linecolor="#CBD5E1")
+    return fig
+
+
 def explain_decision_path(model: Pipeline, input_df: pd.DataFrame) -> list[str]:
     """Mengekstrak jalur keputusan (if-then path) aktual pada Decision Tree untuk 1 baris input."""
     prep = model.named_steps["prep"]
@@ -609,9 +676,10 @@ test_preds_df = artifacts["test_preds"].copy()
 
 st.markdown(
     """
-    <div class="main-header">
-        <h1>🗺️ Dashboard Klasifikasi Destinasi Wisata Indonesia</h1>
-        <p>Final Project Data Mining (Kelompok 02 · Kelas E · UPN "Veteran" Jawa Timur) — Metodologi CRISP-DM, Zero Data Leakage, & Perbandingan 3 Algoritma</p>
+    <div class="app-header">
+        <div class="app-meta">Final Project Data Mining · Kelompok 02 · Kelas E · UPN "Veteran" Jawa Timur</div>
+        <h1>Klasifikasi Destinasi Wisata Indonesia</h1>
+        <p class="app-subtitle">Analisis CRISP-DM dan perbandingan algoritma klasifikasi (Dummy Baseline, KNN, Decision Tree, dan Naive Bayes) untuk mengidentifikasi destinasi unggulan (Rating ≥ 4,6).</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -625,10 +693,10 @@ if used_fallback_data or used_fallback_model:
 
 tab1, tab2, tab3, tab4 = st.tabs(
     [
-        "📊 1. Overview & EDA",
-        "🧹 2. Metodologi & Data Preparation",
-        "🤖 3. Evaluasi & Perbandingan Model",
-        "🚀 4. Simulator Prediksi Destinasi Baru",
+        "1. Overview & Data",
+        "2. Metodologi & Persiapan Data",
+        "3. Evaluasi & Perbandingan Model",
+        "4. Simulator Prediksi",
     ]
 )
 
@@ -701,7 +769,7 @@ with tab1:
                 title="Sebaran Destinasi per Kota & Kelas Target",
                 labels={"City": "Kota", "Jumlah": "Jumlah Destinasi", "Target_Label": "Kelas"},
             )
-            fig_city.update_layout(height=380, margin=dict(t=45, b=20, l=20, r=20))
+            style_fig(fig_city, height=360)
             st.plotly_chart(fig_city)
 
         with c2:
@@ -721,7 +789,7 @@ with tab1:
                 title="Sebaran Destinasi per Kategori & Kelas Target",
                 labels={"Category": "Kategori", "Jumlah": "Jumlah Destinasi", "Target_Label": "Kelas"},
             )
-            fig_cat.update_layout(height=380, margin=dict(t=45, b=20, l=20, r=20), yaxis={"categoryorder": "total ascending"})
+            style_fig(fig_cat, height=360, yaxis={"categoryorder": "total ascending"})
             st.plotly_chart(fig_cat)
 
         c3, c4 = st.columns(2)
@@ -731,11 +799,11 @@ with tab1:
                 x="Price",
                 y="Category",
                 color="Category",
-                title="Boxplot Harga Tiket (Price) per Kategori — Deteksi Outlier Valid",
+                title="Sebaran Harga Tiket (Price) per Kategori",
                 labels={"Price": "Harga Tiket (Rp)", "Category": "Kategori"},
                 hover_data=["Place_Name", "City", "Rating"],
             )
-            fig_box_price.update_layout(showlegend=False, height=380, margin=dict(t=45, b=20, l=20, r=20))
+            style_fig(fig_box_price, height=360, showlegend=False)
             st.plotly_chart(fig_box_price)
 
         with c4:
@@ -746,11 +814,11 @@ with tab1:
                     x="Time_Minutes",
                     y="Category",
                     color="Category",
-                    title="Boxplot Durasi Kunjungan (Time_Minutes) per Kategori (Valid)",
+                    title="Sebaran Durasi Kunjungan (Time_Minutes) per Kategori",
                     labels={"Time_Minutes": "Durasi Kunjungan (Menit)", "Category": "Kategori"},
                     hover_data=["Place_Name", "City", "Rating"],
                 )
-                fig_box_time.update_layout(showlegend=False, height=380, margin=dict(t=45, b=20, l=20, r=20))
+                style_fig(fig_box_time, height=360, showlegend=False)
                 st.plotly_chart(fig_box_time)
             else:
                 st.info("Seluruh baris pada filter terpilih memiliki `Time_Minutes` kosong.")
@@ -766,15 +834,15 @@ with tab1:
                 hole=0.52,
                 color="Kelas",
                 color_discrete_map={"Reguler": COLOR_NEUTRAL, "Unggulan": COLOR_PRIMARY},
-                title="Distribusi Kelas Target (Class Imbalance)",
+                title="Proporsi Kelas Target",
             )
             fig_imb.update_traces(textinfo="label+percent+value")
-            fig_imb.update_layout(height=420, margin=dict(t=45, b=20, l=15, r=15))
+            style_fig(fig_imb, height=400)
             st.plotly_chart(fig_imb)
 
         with c6:
             hide_anom = st.checkbox(
-                "Sembunyikan anomali koordinat *Pelabuhan Marina* (Lat=1.08, Batam — error input Jakarta) agar peta fokus di Pulau Jawa",
+                "Sembunyikan anomali koordinat Pelabuhan Marina (Lat=1.08, tercatat di Batam) agar peta fokus di Pulau Jawa",
                 value=True,
             )
             df_map = df_view[df_view["Coord_Anomaly_Flag"] == 0] if hide_anom else df_view
@@ -791,10 +859,10 @@ with tab1:
                         hover_data={"City": True, "Category": True, "Price": ":,.0f", "Rating": True, "Lat": False, "Long": False},
                         zoom=5.6 if hide_anom else 4.2,
                         map_style="open-street-map",
-                        title="Peta Geografis Destinasi Wisata (Lat, Long)",
+                        title="Peta Lokasi Destinasi Wisata",
                     )
                     fig_map.update_traces(marker={"size": 9, "opacity": 0.85})
-                    fig_map.update_layout(height=400, margin=dict(t=40, b=10, l=10, r=10))
+                    style_fig(fig_map, height=380)
                     st.plotly_chart(fig_map)
                 else:
                     st.map(df_map.rename(columns={"Lat": "lat", "Long": "lon"})[["lat", "lon"]])
@@ -817,19 +885,19 @@ with tab1:
 # TAB 2 — METODOLOGI & DATA PREPARATION
 # =============================================================================
 with tab2:
-    st.subheader("Alur Kerja CRISP-DM (6 Tahap Terintegrasi)")
+    st.subheader("Alur Kerja CRISP-DM")
     crisp_cols = st.columns(6)
     crisp_steps = [
-        ("1. Business", "Klasifikasi biner destinasi Unggulan (Rating ≥ 4.6) untuk kurasi paket wisata."),
-        ("2. Data Underst.", "Audit 4 tabel, 4 skala atribut, statistik deskriptif (`ddof=0`), & 4 dimensi kualitas."),
-        ("3. Data Prep", "Cleaning, agregasi user+rating, integrasi paket, `pd.cut`, Filter seleksi fitur, split 75/25."),
-        ("4. Modeling", "Pipeline anti-leakage (Dummy, KNN, Decision Tree, Naive Bayes) + 5-Fold CV di `X_train`."),
-        ("5. Evaluation", "Evaluasi adil di `X_test`, Confusion Matrix, Threshold Tuning, Feature Importance."),
-        ("6. Deployment", "Ekspor `best_model.joblib` & artefak CSV ke Dashboard interaktif Streamlit."),
+        ("01", "Business Understanding", "Klasifikasi biner destinasi Unggulan (Rating ≥ 4,6) untuk kurasi paket wisata."),
+        ("02", "Data Understanding", "Audit 4 tabel, skala atribut, statistik deskriptif (ddof=0), dan kualitas data."),
+        ("03", "Data Preparation", "Cleaning, agregasi user & rating, integrasi paket, pd.cut, seleksi fitur, dan split 75/25."),
+        ("04", "Modeling", "Pipeline anti-leakage (Dummy, KNN, Decision Tree, Naive Bayes) dengan 5-Fold CV di X_train."),
+        ("05", "Evaluation", "Evaluasi pada X_test, Confusion Matrix, threshold tuning, dan Feature Importance."),
+        ("06", "Deployment", "Ekspor model terbaik (best_model.joblib) beserta tabel hasil ke dashboard web."),
     ]
-    for col, (title, desc) in zip(crisp_cols, crisp_steps):
+    for col, (num, title, desc) in zip(crisp_cols, crisp_steps):
         with col:
-            render_kpi_card(title, "✓", desc)
+            render_step_card(num, title, desc)
 
     st.markdown("")
     st.subheader("Pemetaan 4 Skala Pengukuran Atribut & Sifat (Acuan Pertemuan 2)")
@@ -877,7 +945,7 @@ with tab2:
             aspect="auto",
             title="Matriks Korelasi Pearson (Fitur Numerik Kandidat & Target)",
         )
-        fig_corr.update_layout(height=470, margin=dict(t=45, b=20, l=20, r=20))
+        style_fig(fig_corr, height=450)
         st.plotly_chart(fig_corr)
 
     with col_leak:
@@ -962,7 +1030,7 @@ with tab3:
         color="Metrik",
         barmode="group",
         color_discrete_map={
-            "CV F1 (Train)": "#064E3B",
+            "CV F1 (Train)": "#115E59",
             "Test Accuracy": COLOR_NEUTRAL,
             "Test Precision": COLOR_INFO,
             "Test Recall": COLOR_ACCENT,
@@ -970,7 +1038,7 @@ with tab3:
         },
         title="Perbandingan Multi-Metrik Seluruh Model pada Data Uji yang Sama",
     )
-    fig_comp.update_layout(yaxis_range=[0, 0.90], height=400, margin=dict(t=45, b=20, l=20, r=20))
+    style_fig(fig_comp, height=390, yaxis_range=[0, 0.90])
     st.plotly_chart(fig_comp)
 
     c_left, c_right = st.columns([1.05, 1.35])
@@ -994,16 +1062,12 @@ with tab3:
                 text=cm_text,
                 texttemplate="%{text}",
                 textfont={"size": 13},
-                colorscale="Greens",
+                colorscale="Teal",
                 showscale=False,
             )
         )
         fig_cm.update_yaxes(autorange="reversed")
-        fig_cm.update_layout(
-            title=f"Confusion Matrix — {sel_cm_model}",
-            height=360,
-            margin=dict(t=45, b=20, l=20, r=20),
-        )
+        style_fig(fig_cm, height=350, title=f"Confusion Matrix — {sel_cm_model}")
         st.plotly_chart(fig_cm)
         st.caption(
             f"**Arti Bisnis:** `FP = {int(sel_row['FP'])}` destinasi Reguler keliru ditandai Unggulan "
@@ -1045,13 +1109,13 @@ with tab3:
                     marker=dict(size=9, symbol="square"),
                 )
             )
-            fig_depth.update_layout(
+            style_fig(
+                fig_depth,
+                height=340,
                 title=f"Eksperimen max_depth Decision Tree (class_weight={cw_choice})",
                 xaxis_title="max_depth",
                 yaxis_title="F1-Score (Kelas Unggulan)",
                 yaxis_range=[0.15, 1.05],
-                height=340,
-                margin=dict(t=45, b=20, l=20, r=20),
             )
             st.plotly_chart(fig_depth)
             st.caption(
@@ -1071,7 +1135,7 @@ with tab3:
                 title="Kurva Validasi KNN: CV F1-Score vs Nilai k & Metode Scaling",
                 labels={"Param_k": "Jumlah Tetangga (k)", "CV_F1_Mean": "5-Fold CV F1-Score"},
             )
-            fig_knn.update_layout(height=340, margin=dict(t=45, b=20, l=20, r=20), yaxis_range=[0.20, 0.50])
+            style_fig(fig_knn, height=340, yaxis_range=[0.20, 0.50])
             st.plotly_chart(fig_knn)
             st.caption(
                 "`StandardScaler` mengungguli `MinMaxScaler` di seluruh nilai `k` karena outlier valid harga hingga Rp900rb. "
@@ -1152,7 +1216,7 @@ with tab3:
             title=f"Kurva Trade-off Precision vs Recall — {sel_thr_model}",
         )
         fig_thr.add_vline(x=thr_val, line_dash="dash", line_color="#DC2626", annotation_text=f"t={thr_val:.2f}")
-        fig_thr.update_layout(yaxis_range=[-0.02, 1.05], height=360, margin=dict(t=45, b=20, l=20, r=20))
+        style_fig(fig_thr, height=350, yaxis_range=[-0.02, 1.05])
         st.plotly_chart(fig_thr)
 
     st.divider()
@@ -1170,7 +1234,7 @@ with tab3:
             title="Gini Feature Importance (Decision Tree — Agregasi Fitur Asli)",
             labels={"Gini_Importance_Agg": "Kontribusi Gini Importance", "Feature": "Fitur"},
         )
-        fig_fi.update_layout(height=360, margin=dict(t=45, b=20, l=20, r=20))
+        style_fig(fig_fi, height=350)
         st.plotly_chart(fig_fi)
 
     with fi_c2:
@@ -1185,7 +1249,7 @@ with tab3:
             title="Permutation Importance pada X_test (Penurunan F1-Score)",
             labels={"Perm_Importance_Mean": "Mean Penurunan F1-Score", "Feature": "Fitur"},
         )
-        fig_perm.update_layout(height=360, margin=dict(t=45, b=20, l=20, r=20))
+        style_fig(fig_perm, height=350)
         st.plotly_chart(fig_perm)
 
     st.markdown(
@@ -1209,11 +1273,10 @@ with tab3:
 # TAB 4 — SIMULATOR PREDIKSI DESTINASI BARU (LIVE DEPLOYMENT)
 # =============================================================================
 with tab4:
-    st.subheader("Simulator Prediksi Kelas Destinasi Wisata Baru (`best_model.joblib` — Model Juara Decision Tree)")
+    st.subheader("Simulator Prediksi Kelas Destinasi Wisata Baru")
     st.write(
-        "Masukkan karakteristik kandidat destinasi wisata baru (atau pilih salah satu preset contoh cepat), "
-        "lalu klik **Prediksi Kelas Destinasi** untuk melihat hasil klasifikasi, probabilitas kelas, "
-        "serta jalur aturan keputusan (*decision path*) dari model Decision Tree."
+        "Pilih contoh profil atau isi karakteristik destinasi di bawah ini, lalu tekan **Jalankan Prediksi** "
+        "untuk melihat hasil klasifikasi model terbaik (`Decision Tree`), nilai probabilitas, serta aturan keputusannya."
     )
 
     presets: dict[str, dict[str, Any]] = {
@@ -1254,7 +1317,7 @@ with tab4:
 
     p_cols = st.columns(3)
     for col, (pname, pvals) in zip(p_cols, presets.items()):
-        if col.button(f"✨ {pname}", key=f"preset_{pname}"):
+        if col.button(pname, key=f"preset_{pname}"):
             st.session_state["sim_state"] = pvals
 
     st_vals = st.session_state["sim_state"]
@@ -1306,7 +1369,7 @@ with tab4:
                 step=0.1,
             )
 
-        submitted = st.form_submit_button("🔮 Prediksi Kelas Destinasi", type="primary")
+        submitted = st.form_submit_button("Jalankan Prediksi", type="primary")
 
     if submitted:
         input_df = pd.DataFrame(
@@ -1335,10 +1398,10 @@ with tab4:
                 st.markdown(
                     f"""
                     <div class="pred-box-unggulan">
-                        <h3 style="margin:0;">🏆 HASIL PREDIKSI: DESTINASI UNGGULAN (Kelas 1)</h3>
-                        <p style="margin:0.45rem 0 0 0; font-size:1rem;">
-                            Model Decision Tree memprediksi destinasi ini berpotensi mencapai <b>Rating ≥ 4,6</b> dengan probabilitas
-                            <b>{prob_ung*100:.1f}%</b>. Layak diprioritaskan untuk kurasi promosi & katalog paket wisata unggulan.
+                        <h3 style="margin:0; font-size:1.1rem;">Hasil Prediksi: Destinasi Unggulan (Kelas 1)</h3>
+                        <p style="margin:0.4rem 0 0 0; font-size:0.95rem; line-height:1.5;">
+                            Model memprediksi destinasi ini berpotensi meraih <b>Rating ≥ 4,6</b> dengan probabilitas
+                            <b>{prob_ung*100:.1f}%</b>. Cocok diprioritaskan pada kurasi paket wisata unggulan.
                         </p>
                     </div>
                     """,
@@ -1348,18 +1411,18 @@ with tab4:
                 st.markdown(
                     f"""
                     <div class="pred-box-reguler">
-                        <h3 style="margin:0;">📍 HASIL PREDIKSI: DESTINASI REGULER (Kelas 0)</h3>
-                        <p style="margin:0.45rem 0 0 0; font-size:1rem;">
-                            Model Decision Tree memprediksi destinasi ini berada pada segmen <b>Reguler (Rating &lt; 4,6)</b>
+                        <h3 style="margin:0; font-size:1.1rem;">Hasil Prediksi: Destinasi Reguler (Kelas 0)</h3>
+                        <p style="margin:0.4rem 0 0 0; font-size:0.95rem; line-height:1.5;">
+                            Model memprediksi destinasi ini berada pada segmen <b>Reguler (Rating &lt; 4,6)</b>
                             (probabilitas Reguler <b>{prob_reg*100:.1f}%</b> vs Unggulan <b>{prob_ung*100:.1f}%</b>).
-                            Disarankan evaluasi strategi harga / *value-for-money* & kualitas pengalaman pengunjung.
+                            Disarankan peninjauan ulang struktur harga tiket maupun nilai tambah pengalaman pengunjung.
                         </p>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
 
-            st.markdown("#### 🧭 Faktor Pendorong Utama (Jalur Keputusan Aktual Pohon)")
+            st.markdown("##### Alur Keputusan Model")
             for idx_s, step_txt in enumerate(explain_decision_path(best_model, input_df), start=1):
                 st.markdown(f'<div class="rule-step">Langkah {idx_s}: {step_txt}</div>', unsafe_allow_html=True)
 
@@ -1380,12 +1443,7 @@ with tab4:
                 color_discrete_map={"Reguler (0)": COLOR_NEUTRAL, "Unggulan (1)": COLOR_PRIMARY},
                 title="Distribusi Probabilitas Prediksi",
             )
-            fig_prob.update_layout(
-                xaxis_range=[0, 1.08],
-                showlegend=False,
-                height=300,
-                margin=dict(t=45, b=20, l=20, r=20),
-            )
+            style_fig(fig_prob, height=290, xaxis_range=[0, 1.08], showlegend=False)
             st.plotly_chart(fig_prob)
 
             with st.expander("Lihat Vektor Fitur Input (Sesuai Skema Pipeline)"):
