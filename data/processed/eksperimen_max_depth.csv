@@ -1,0 +1,13 @@
+class_weight,max_depth,Train_Accuracy,Val_Accuracy,Train_F1,Val_F1,Val_Precision,Val_Recall,Val_ROC_AUC,Gap_F1,Status
+None,2,0.7431,0.7279,0.3064,0.2275,0.7867,0.1458,0.6458,0.0789,Underfitting
+None,3,0.7607,0.6941,0.4571,0.2727,0.5776,0.2079,0.6458,0.1844,Transisi / Mulai Overfit
+None,4,0.789,0.7157,0.5263,0.3232,0.5219,0.2489,0.634,0.203,Transisi / Mulai Overfit
+None,6,0.8463,0.7155,0.6585,0.3752,0.5392,0.3095,0.5946,0.2832,Overfitting
+None,8,0.896,0.6972,0.8062,0.4406,0.5223,0.4247,0.5962,0.3657,Overfitting
+None,None,1.0,0.6851,1.0,0.46,0.4632,0.4647,0.6215,0.54,Overfitting Ekstrem
+balanced,2,0.6789,0.5995,0.5572,0.4595,0.3878,0.5879,0.6332,0.0977,Underfitting
+balanced,3,0.6797,0.6085,0.6028,0.5244,0.4206,0.7121,0.6704,0.0784,Optimal (Terbaik)
+balanced,4,0.7378,0.6054,0.6497,0.4998,0.4277,0.6405,0.6338,0.1499,Transisi / Mulai Overfit
+balanced,6,0.8219,0.6086,0.7576,0.4955,0.4298,0.63,0.6173,0.2622,Overfitting
+balanced,8,0.909,0.6147,0.8644,0.4527,0.4064,0.5258,0.5846,0.4117,Overfitting
+balanced,None,1.0,0.6727,1.0,0.47,0.4666,0.4853,0.6187,0.53,Overfitting Ekstrem

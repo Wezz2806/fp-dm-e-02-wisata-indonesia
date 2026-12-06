@@ -1,0 +1,6 @@
+Model,CV_Accuracy_Mean,CV_Accuracy_Std,CV_F1_Mean,CV_F1_Std,Test_Accuracy,Test_Precision,Test_Recall,Test_F1,Test_ROC_AUC,TN,FP,FN,TP,Is_Best
+Dummy Classifier (Most Frequent),0.7034,0.0053,0.0,0.0,0.7,0.0,0.0,0.0,0.5,77,0,33,0,False
+"KNN (k=3, StandardScaler)",0.6974,0.0225,0.4369,0.0572,0.7091,0.5217,0.3636,0.4286,0.6574,66,11,21,12,False
+"Decision Tree (depth=3, Balanced)",0.6085,0.0865,0.5244,0.0592,0.5545,0.371,0.697,0.4842,0.6344,38,39,10,23,True
+"Decision Tree (depth=4, Default)",0.7157,0.0234,0.3232,0.1369,0.6727,0.4211,0.2424,0.3077,0.564,66,11,25,8,False
+"Naive Bayes (GaussianNB, StandardScaler)",0.7188,0.0521,0.3406,0.1259,0.6727,0.4211,0.2424,0.3077,0.6407,66,11,25,8,False

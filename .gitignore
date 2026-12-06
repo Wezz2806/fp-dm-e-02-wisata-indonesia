@@ -1,0 +1,16 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & Local Workspace Config
+.vscode/
+
+# Course Materials (not part of GitHub deploy / submission)
+materi/
+
+# OS / Editor Temporaries
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

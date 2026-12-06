@@ -1,0 +1,10 @@
+Feature,Perm_Importance_Mean,Perm_Importance_Std,Gini_Importance_Agg
+Price,0.0845,0.0503,0.5824
+Avg_Visitor_Age,0.0171,0.02,0.191
+Category,0.0063,0.0128,0.1897
+Total_Reviews,0.0027,0.006,0.0369
+Is_Free,0.0,0.0,0.0
+Time_Minutes,0.0,0.0,0.0
+In_Tour_Package,0.0,0.0,0.0
+Has_Time_Info,0.0,0.0,0.0
+City,0.0,0.0,0.0
