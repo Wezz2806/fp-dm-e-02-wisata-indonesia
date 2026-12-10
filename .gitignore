@@ -3,9 +3,13 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
-# IDE & Local Workspace Config
+# IDE, Agent Symlinks & Local Secrets
 .vscode/
+.agents/
+.claude/
+.streamlit/secrets.toml
 
 # Course Materials (not part of GitHub deploy / submission)
 materi/
