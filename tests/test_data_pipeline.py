@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import unittest
@@ -147,6 +148,36 @@ class TestDataPipeline(unittest.TestCase):
         self.assertIn("dataset", threshold_curve_option(curve_df, 0.50))
         self.assertIn("dataset", feature_importance_option(artifacts["fi"], "Gini_Importance_Agg", "Gini", color="#0F766E"))
         self.assertIn("dataset", probability_bar_option(0.3, 0.7))
+
+    def test_cross_version_joblib_rebuild_and_cwd_resolution(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_proc = Path(tmpdir) / "data" / "processed"
+            tmp_proc.mkdir(parents=True, exist_ok=True)
+            for csv_path in (REPO_ROOT / "data" / "processed").glob("*.csv"):
+                shutil.copy(csv_path, tmp_proc / csv_path.name)
+            (tmp_proc / "best_model.joblib").write_bytes(b"incompatible-pickle")
+
+            artifacts, used_fallback = load_processed_artifacts(base_dir=Path(tmpdir))
+            self.assertFalse(used_fallback)
+
+            df_all = artifacts["dataset"]
+            model, rebuilt = load_or_build_best_model(df_all, base_dir=Path(tmpdir))
+            self.assertTrue(rebuilt)
+            test_df = df_all[df_all["Split"] == "Test"]
+            preds = model.predict(test_df[FINAL_FEATURES])
+            rebuilt_f1 = round(float(f1_score(test_df["Target"], preds, zero_division=0)), 4)
+            self.assertEqual(rebuilt_f1, 0.4842)
+            self.assertGreaterEqual(len(explain_decision_path(model, test_df[FINAL_FEATURES].iloc[[0]])), 2)
+
+        old_cwd = os.getcwd()
+        try:
+            with tempfile.TemporaryDirectory() as empty_dir:
+                os.chdir(empty_dir)
+                arts, used_fb = load_processed_artifacts()
+                self.assertFalse(used_fb)
+                self.assertEqual(len(arts["dataset"]), 437)
+        finally:
+            os.chdir(old_cwd)
 
 
 if __name__ == "__main__":

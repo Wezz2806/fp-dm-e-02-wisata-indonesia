@@ -71,7 +71,10 @@ st.caption(
     f"Model terbaik: {best_row['Model']} (CV F1 {best_row['CV_F1_Mean']:.4f}, Test F1 {best_row['Test_F1']:.4f})"
 )
 
-if used_fallback_data or used_fallback_model:
+show_fallback_banner = used_fallback_data or (
+    used_fallback_model and "Split" not in artifacts["dataset"].columns
+)
+if show_fallback_banner:
     st.info(
         "Artefak di `data/processed/` belum lengkap atau perlu disesuaikan, sehingga dashboard "
         "membangun ulang pipeline secara otomatis dari data mentah (`random_state=42`, `stratify=y`).",

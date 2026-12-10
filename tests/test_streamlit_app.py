@@ -16,6 +16,7 @@ class TestStreamlitApp(unittest.TestCase):
     def test_overview_page_and_filters(self) -> None:
         at = AppTest.from_file(ENTRYPOINT, default_timeout=25).run()
         self.assertFalse(at.exception)
+        self.assertFalse(at.info)
         self.assertEqual(len(at.metric), 4)
         self.assertEqual(at.metric[0].value, "437")
         self.assertGreaterEqual(len(at.echarts_chart), 5)

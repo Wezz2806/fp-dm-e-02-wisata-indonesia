@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+import warnings
 import zipfile
 
 import joblib
@@ -11,6 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
+from sklearn.exceptions import InconsistentVersionWarning
 from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import (
@@ -29,10 +31,21 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 ZIP_PATH = Path("FP-DM-E-02-DATASET.zip")
 RANDOM_STATE = 42
+
+
+def _resolve_root(base_dir: Path | None) -> Path:
+    """Gunakan base_dir eksplisit, direktori kerja bila punya data/, atau root repo."""
+    if base_dir is not None:
+        return base_dir
+    cwd = Path(".")
+    if (cwd / "data").exists() or (cwd / ZIP_PATH).exists():
+        return cwd
+    return REPO_ROOT
 
 NUM_FEATURES = [
     "Price",
@@ -94,7 +107,7 @@ def safe_col_name(model_name: str) -> str:
 
 def load_raw_csv(filename: str, base_dir: Path | None = None) -> pd.DataFrame:
     """Muat CSV mentah dari data/raw/, root workspace, atau FP-DM-E-02-DATASET.zip."""
-    root = base_dir if base_dir is not None else Path(".")
+    root = _resolve_root(base_dir)
     candidates = [root / RAW_DIR / filename, root / filename]
     for path in candidates:
         if path.exists():
@@ -419,7 +432,7 @@ def rebuild_all_from_raw(base_dir: Path | None = None) -> dict[str, pd.DataFrame
 
 def load_processed_artifacts(base_dir: Path | None = None) -> tuple[dict[str, pd.DataFrame], bool]:
     """Muat artefak dari data/processed/, atau rebuild otomatis dari data mentah."""
-    root = base_dir if base_dir is not None else Path(".")
+    root = _resolve_root(base_dir)
     proc_dir = root / PROCESSED_DIR
     expected = {
         "dataset": proc_dir / "dataset_final_clean.csv",
@@ -442,11 +455,13 @@ def load_processed_artifacts(base_dir: Path | None = None) -> tuple[dict[str, pd
 
 def load_or_build_best_model(df_clean: pd.DataFrame, base_dir: Path | None = None) -> tuple[Pipeline, bool]:
     """Muat best_model.joblib dan verifikasi inferensi, atau latih ulang dari data latih."""
-    root = base_dir if base_dir is not None else Path(".")
+    root = _resolve_root(base_dir)
     model_path = root / PROCESSED_DIR / "best_model.joblib"
     if model_path.exists():
         try:
-            model: Pipeline = joblib.load(model_path)
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", InconsistentVersionWarning)
+                model: Pipeline = joblib.load(model_path)
             sample = pd.DataFrame(
                 [
                     {
@@ -463,6 +478,7 @@ def load_or_build_best_model(df_clean: pd.DataFrame, base_dir: Path | None = Non
                 ]
             )
             _ = model.predict_proba(sample)
+            _ = explain_decision_path(model, sample)
             return model, False
         except Exception:
             pass
